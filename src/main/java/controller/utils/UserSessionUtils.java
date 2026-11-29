@@ -1,4 +1,4 @@
-package controller.user;
+package controller.utils;
 
 import jakarta.servlet.http.HttpSession;
 

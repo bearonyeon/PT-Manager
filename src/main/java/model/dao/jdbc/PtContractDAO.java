@@ -1,13 +1,13 @@
 package model.dao.jdbc;
 
-import java.sql.ResultSet;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 import model.dto.PtContractDTO;
 
 public class PtContractDAO {
-private JDBCUtil jdbcUtil = null;   // JDBCUtil 필드 선언
+    private JDBCUtil jdbcUtil = null;   // JDBCUtil 필드 선언
     
     public PtContractDAO() {               // 생성자 
         jdbcUtil = new JDBCUtil();      // JDBCUtil 객체 생성

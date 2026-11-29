@@ -7,6 +7,7 @@ import java.sql.Date;
  * - 특정 부위의 운동 종목 + 이 회원이 마지막으로 수행한 날짜
  * - lastDate가 null이면 한 번도 안 한 운동 → 우선 추천
 */
+
 public class ExerciseCandidateDTO {
 	private int exerciseId = 0;
 	private String eName = null;

@@ -3,6 +3,7 @@ package controller.user;
 import org.slf4j.*;
 
 import controller.Controller;
+import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -47,21 +48,17 @@ public class LoginController implements Controller {
 			session.setAttribute(UserSessionUtils.USER_SESSION_KEY, userId);
 			session.setAttribute("role", account.getRole());
 			
-			return "redirect:/user/main";
+			String role = account.getRole();
 			
-			/*
-			String role = user.getRole();
 			if (role.equals("TRAINER")) {
-				return "redirect:"
+				return "redirect:/main/trainerMain";
 			} else if (role.equals("PTMEMBER")) {
-				return "redirect:"
+				return "redirect:/main/ptMemberMain";
+			} else if (role.equals("MEMBER")){
+				return "redirect:/main/memberMain";
 			} else {
-				return "redirect:"
+				throw new Exception("알 수 없는 사용자 역할입니다.");
 			}
-			*/
-			
-			// 사용자가 어떤 역할인지 파악한 후 알맞은 view로 이동하는 코드 추가해야 됨
-			
 		} catch (Exception e) {
 			logger.error("로그인 처리 중 에러 발생: ", e);
 			

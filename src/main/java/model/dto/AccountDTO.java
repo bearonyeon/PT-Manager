@@ -14,7 +14,6 @@ public class AccountDTO {
     }
 
     public AccountDTO(String userId, String password, String name, String email, String phone, String role, double height) {
-        super();
         this.userId = userId;
         this.password = password;
         this.name = name;
@@ -25,12 +24,19 @@ public class AccountDTO {
     }
 
     public AccountDTO(String userId, String name, String email, String phone, String role, double height) {
-        super();
         this.userId = userId;
         this.name = name;
         this.email = email;
         this.phone = phone;
         this.role = role;
+        this.height = height;
+    }
+    
+    public AccountDTO(String password, String name, String email, String phone, double height) {
+        this.password = password;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
         this.height = height;
     }
 

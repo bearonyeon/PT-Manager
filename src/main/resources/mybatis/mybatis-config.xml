@@ -8,6 +8,10 @@
   	</settings>
   	<typeAliases>
 		<typeAlias type="model.dto.AccountDTO" alias="AccountDTO" />
+		<typeAlias type="model.dto.RoutineDTO" alias="RoutineDTO" />
+		<typeAlias type="model.dto.RoutineItemDTO" alias="RoutineItemDTO" />
+		<typeAlias type="model.dto.RoutinePlanDTO" alias="RoutinePlanDTO" />
+		<typeAlias type="model.dto.PtContractDTO" alias="PtContractDTO" />
 	</typeAliases>
 	<environments default="development">
 		<environment id="development">
@@ -21,8 +25,8 @@
 		</environment>
 	</environments>
 	<mappers>
-		<mapper resource="mybatis/mapper/AccountMapper.xml" /> <!-- src/main/resources/... -->
+		<mapper resource="mybatis/mapper/AccountMapper.xml" />
+		<mapper resource="mybatis/mapper/RoutineMapper.xml" />
+		<mapper resource="mybatis/mapper/PtContractMapper.xml" />
 	</mappers>
 </configuration>
-
-<!-- 정보 수정해야 됨 -->

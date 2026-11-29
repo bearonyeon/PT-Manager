@@ -38,7 +38,7 @@ public class UserManager {
 	}
 	
 	public int updateAccount(AccountDTO account) {
-		return 1;
+		return accRepo.updateAccount(account);
 	}
 	
 	public AccountDTO findAccount(String userId) throws SQLException, UserNotFoundException {

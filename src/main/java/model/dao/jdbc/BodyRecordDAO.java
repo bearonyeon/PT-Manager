@@ -13,7 +13,7 @@ import model.dto.WeeklyBodyStatDTO;
  * - 조회/수정/삭제는 항상 userId 조건을 함께 걸어서 다른 회원 기록에 접근하지 못하게 함
  *   (트레이너가 담당 회원 기록을 볼 때는 Manager에서 PT 관계를 확인한 뒤 회원 ID로 호출)
  * - 같은 날짜 중복 등록 여부는 Manager에서 existsBodyRecord()로 먼저 확인
- */
+*/
 
 public class BodyRecordDAO {
 	private JDBCUtil jdbcUtil = null; // JDBCUtil 필드 선언
@@ -22,7 +22,7 @@ public class BodyRecordDAO {
 		jdbcUtil = new JDBCUtil(); // JDBCUtil 객체 생성
 	}
 
-	private static final String DATE_NAME = "mesureDate";            // DDL 오타있어서 날짜 따로 빼둠
+	private static final String DATE_NAME = "measureDate";
 	private static final String DATE_COL = "\"" + DATE_NAME + "\""; 
 	private static final String COLUMNS = "\"bodyRecordId\", \"userId\", " + DATE_COL + ", \"weight\", \"muscleMass\", \"bodyFatRate\" ";
 

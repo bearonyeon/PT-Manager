@@ -35,7 +35,7 @@ public class RegisterUserController implements Controller {
 		try {
 			UserManager manager = UserManager.getInstance();
 			manager.insertAccount(account);
-			return "redirect:/user/main";
+			return "redirect:/user/login";
 		} catch (ExistingUserException e) {
 			request.setAttribute("registerFailed", true);
 			request.setAttribute("exception", e);
