@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
 <html>
@@ -114,7 +115,7 @@
 			<a href="<c:url value='/main' />">홈 (대시보드)</a>
 			<a href="<c:url value='/user/editAccount' />" class="on">회원 정보 수정</a>
 			<div class="bottom">
-				<a href="<c:url value='/user/logout' />">로그아웃</a>
+				<a href="<c:url value='/user/logout' />" onclick="return confirm('정말로 로그아웃 하시겠습니까?');">로그아웃</a>
 			</div>
 		</div>
 	
@@ -173,14 +174,14 @@
 					<h3>비밀번호 변경</h3>
 					<p class="desc">현재 비밀번호를 확인한 뒤 새 비밀번호로 변경합니다.</p>
 		
-					<c:if test="${not empty passwordErrorMessage}">
+					<c:if test="${fn:length(passwordErrorMessage) > 0}">
 						<div class="msg err">${passwordErrorMessage}</div>
 					</c:if>
-					<c:if test="${not empty passwordSuccessMessage}">
+					<c:if test="${fn:length(passwordSuccessMessage) > 0}">
 						<div class="msg ok">${passwordSuccessMessage}</div>
 					</c:if>
 		
-					<form name="passwordForm" method="POST" action="<c:url value='/user/changePassword' />">
+					<form name="passwordForm" method="POST" action="<c:url value='/user/changePW' />">
 						<div class="field">
 							<label>현재 비밀번호</label>
 							<input type="password" name="currentPassword" autocomplete="current-password" />
@@ -202,7 +203,8 @@
 					<h3>회원 탈퇴</h3>
 					<p class="desc">탈퇴하면 계정과 모든 기록이 삭제되며 복구할 수 없습니다.</p>
 					<form name="deleteForm" method="POST" action="<c:url value='/user/delete' />">
-						<button type="button" class="btn danger" onClick="userDelete()">회원 탈퇴</button>
+						<input type="hidden" name="userId" value="${account.userId}">
+						<button type="button" class="btn danger" onclick="if(confirm('정말로 탈퇴하시겠습니까?')) {document.deleteForm.submit();}">회원 탈퇴</button>
 					</form>
 				</div>
 			</div>

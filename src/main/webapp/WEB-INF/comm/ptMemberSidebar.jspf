@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,7 +9,7 @@
 </head>
 <body>
 	<div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style="width:280px; position: sticky; top: 0; height: 100vh;">
-    		<a href="index.html" class="mb-1 text-white text-decoration-none">
+    		<a href="<c:url value='/main/ptMemberMain' />" class="mb-1 text-white text-decoration-none">
     			<span class="fs-4 fw-bold">PT
     				<span class="fw-bold text-primary">Manager</span>
     			</span>
@@ -23,13 +24,16 @@
 	        <li><a href="#" class="nav-link text-white">신체 변화 기록</a></li>
 	        <li><a href="#" class="nav-link text-white">루틴 추천</a></li>
 	    </ul>
-	    <div class="dropdown mt-auto"><a href="#" class="text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown"><strong>OOO</strong></a>
+	    <div class="dropdown mt-auto">
+	    	<a href="#" class="text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+	    		<strong>${loginUserName}</strong>
+	    	</a>
 	        <ul class="dropdown-menu dropdown-menu-dark shadow">
 	            <li><a class="dropdown-item" href="<c:url value='/user/editAccount' />">회원 정보 수정</a></li>
 	            <li>
 	                <hr class="dropdown-divider">
 	            </li>
-	            <li><a class="dropdown-item" href="index.html">로그아웃</a></li>
+	            <li><a class="dropdown-item" href="<c:url value='/user/logout' />" onclick="return confirm('정말로 로그아웃 하시겠습니까?');">로그아웃</a></li>
 	        </ul>
    		</div>
 </div>

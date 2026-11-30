@@ -20,14 +20,19 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 
 	// 각 uri에 대응되는 controller 객체를 생성 및 저장
     public void initMapping() {
-    		mappings.put("/main/mainHome", new ForwardController("/main/mainHome.jsp"));
-    		mappings.put("/user/login", new LoginController());
-		mappings.put("/user/register", new RegisterUserController());
-		mappings.put("/user/editAccount", new UpdateUserController());
-		mappings.put("/user/main", new ForwardController("/user/main.jsp"));
-		mappings.put("/main/trainerMain", new ForwardController("/main/trainerMain.jsp"));
+    	mappings.put("/main/mainHome", new ForwardController("/main/mainHome.jsp"));
+    	mappings.put("/main/trainerMain", new ForwardController("/main/trainerMain.jsp"));
 		mappings.put("/main/memberMain", new ForwardController("/main/memberMain.jsp"));
 		mappings.put("/main/ptMemberMain", new ForwardController("/main/ptMemberMain.jsp"));
+		
+    	mappings.put("/user/login", new LoginController());
+		mappings.put("/user/register", new RegisterUserController());
+		mappings.put("/user/editAccount", new UpdateUserController());
+		mappings.put("/user/delete", new DeleteUserController());
+		mappings.put("/user/logout", new LogoutController());
+		mappings.put("/user/changePW", new ChangePasswordController());
+		mappings.put("/user/main", new ForwardController("/user/main.jsp"));
+		
 		
 		// 운동 기록
         mappings.put("/exerciseRecord/list", new ListExerciseRecordController());
