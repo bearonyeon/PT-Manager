@@ -28,6 +28,8 @@ public class LoginController implements Controller {
 			// 로그인 실패
 			if (!manager.login(userId, password)) {
 				request.setAttribute("loginFailed", true);
+				request.setAttribute("errorMessage", "로그인을 실패했습니다.");
+				request.setAttribute("userId", userId);
 				return "/user/login.jsp";
 			}
 			
@@ -64,7 +66,8 @@ public class LoginController implements Controller {
 			logger.error("로그인 처리 중 에러 발생: ", e);
 			
 			request.setAttribute("loginFailed", true);
-			request.setAttribute("exception", e);
+			request.setAttribute("errorMessage", "로그인을 실패했습니다.");
+			request.setAttribute("userId", userId);
 			return "/user/login.jsp";
 		}
 	}

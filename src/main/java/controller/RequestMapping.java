@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import controller.bodyRecord.*;
 import controller.dietRecord.*;
 import controller.exerciseRecord.*;
+import controller.ptContract.ListPtContractController;
 import controller.routine.*;
 import controller.user.*;
 
@@ -33,7 +34,6 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 		mappings.put("/user/changePW", new ChangePasswordController());
 		mappings.put("/user/main", new ForwardController("/user/main.jsp"));
 		
-		
 		// 운동 기록
         mappings.put("/exerciseRecord/list", new ListExerciseRecordController());
         CreateExerciseRecordController createExerciseRecord = new CreateExerciseRecordController();
@@ -42,7 +42,8 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/exerciseRecord/detail", new DetailExerciseRecordController());
         mappings.put("/exerciseRecord/update", new UpdateExerciseRecordController());	// GET: form, POST: 수정
         mappings.put("/exerciseRecord/delete", new DeleteExerciseRecordController());
-        mappings.put("/exerciseRecord/sets", new SaveExerciseSetController());	// POST: 실제로 한 세트 저장
+        mappings.put("/exerciseRecord/sets", new SaveExerciseSetController());	// POST: 세트 하나 추가
+        mappings.put("/exerciseRecord/sets/delete", new DeleteExerciseSetController());	// POST: 세트 하나 삭제
 
         // 식단 기록
         mappings.put("/dietRecord/list", new ListDietRecordController());
@@ -62,9 +63,12 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 
         // 운동 루틴 추천
         mappings.put("/routine/list", new ListRoutineController());
+        mappings.put("/routine/view", new ViewRoutineController());
         mappings.put("/routine/recommend", new RecommendRoutineController());             // GET: 폼, POST: 추천
         mappings.put("/routine/recommend/save", new ApplyRecommendedRoutineController()); // POST
 
+        // pt 계약
+        mappings.put("/ptContract/list", new ListPtContractController());
         logger.info("Initialized Request Mapping!");
     }
     
