@@ -1,0 +1,25 @@
+package model.dao.mybatis.mapper;
+
+import java.util.List;
+
+import org.apache.ibatis.annotations.Param;
+
+import model.dto.RoutineDTO;
+import model.dto.RoutineItemDTO;
+import model.dto.RoutinePlanDTO;
+
+public interface RoutineMapper {
+    RoutineDTO findRoutineById(int routineId);
+    
+    List<RoutineItemDTO> getAllRoutineItems(int routineId);
+    
+    List<RoutinePlanDTO> getAllRoutinePlans(
+            @Param("routineId") int routineId, 
+            @Param("personalTrainingId") int personalTrainingId);
+    
+    List<RoutineDTO> getAllRoutinesByRole(
+            @Param("userId") String userId, 
+            @Param("role") String role);
+    
+    List<String> getRoutineMembers(int routineId);
+}
